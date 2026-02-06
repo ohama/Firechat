@@ -10,28 +10,28 @@ See: .planning/PROJECT.md (updated 2026-02-06)
 ## Current Position
 
 Phase: 1 of 4 (Frontend MVP)
-Plan: 3 of 4 in phase
-Status: In progress
-Last activity: 2026-02-06 — Completed 01-03-PLAN.md (Dark Mode & Mobile Polish)
+Plan: 4 of 4 in phase
+Status: Phase complete
+Last activity: 2026-02-06 — Completed 01-04-PLAN.md (mdBook Tutorial Chapter 1)
 
-Progress: [███████░░░] 75% (3/4 plans in phase)
+Progress: [██████████] 100% (4/4 plans in phase)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 3
-- Average duration: 2.3 min
-- Total execution time: 0.12 hours
+- Total plans completed: 4
+- Average duration: 3.0 min
+- Total execution time: 0.20 hours
 
 **By Phase:**
 
 | Phase             | Plans | Total | Avg/Plan |
 |-------------------|-------|-------|----------|
-| 01-frontend-mvp   | 3/4   | 7min  | 2.3min   |
+| 01-frontend-mvp   | 4/4   | 12min | 3.0min   |
 
 **Recent Trend:**
-- Last plan: 2 minutes (01-03)
-- Trend: Consistently fast (3min → 2min → 2min)
+- Last plan: 5 minutes (01-04)
+- Trend: Stable velocity (3min → 2min → 2min → 5min)
 
 *Updated after each plan completion*
 
@@ -65,6 +65,12 @@ Recent decisions affecting current work:
 - Mobile-first responsive design: 85% bubble width mobile, 70% desktop
 - env(safe-area-inset-bottom) for notched phone support
 
+**Phase 01-04 decisions:**
+- mdBook with Korean language setting for web-deployable tutorial
+- Chapter 1 covers complete Phase 1 implementation (setup → dark mode)
+- Each section includes completion checklist for self-verification
+- Code examples match actual project implementation
+
 ### Pending Todos
 
 None yet.
@@ -80,6 +86,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-06T03:24:30Z (plan 01-03 execution)
-Stopped at: Completed 01-03-PLAN.md, SUMMARY created
+Last session: 2026-02-06T03:27:14Z (plan 01-04 execution)
+Stopped at: Completed 01-04-PLAN.md, SUMMARY created, Phase 1 complete
 Resume file: None
