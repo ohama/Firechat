@@ -1,2 +1,2 @@
 // Firebase Functions entry point
-// Function exports will be added here
+export { chatCompletion } from './openai/chatCompletion.js';
