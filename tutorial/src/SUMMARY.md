@@ -24,3 +24,12 @@
   - [OpenAI API 연동](./chapter-3/02_openai_integration.md)
   - [실시간 스트리밍 구현](./chapter-3/03_streaming.md)
   - [에러 핸들링 및 사용자 경험](./chapter-3/04_error_handling.md)
+
+# Chapter 4: 프로덕션 배포
+
+- [챕터 4: 프로덕션 배포](./chapter-4/00_overview.md)
+  - [빌드 설정](./chapter-4/01_build_config.md)
+  - [Firebase Hosting 설정](./chapter-4/02_hosting_setup.md)
+  - [배포](./chapter-4/03_deployment.md)
+  - [모바일 테스팅](./chapter-4/04_mobile_testing.md)
+  - [프로덕션 체크리스트](./chapter-4/05_checklist.md)
