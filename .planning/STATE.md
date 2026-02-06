@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-02-06)
 ## Current Position
 
 Phase: 3 of 4 (AI Integration)
-Plan: 2 of 5 in phase
+Plan: 3 of 5 in phase
 Status: In progress
-Last activity: 2026-02-06 — Completed 03-02-PLAN.md
+Last activity: 2026-02-06 — Completed 03-03-PLAN.md
 
-Progress: [████████░░░░] 80.0% (12/15 plans complete)
+Progress: [█████████░░░] 86.7% (13/15 plans complete)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 12
-- Average duration: 3.8 min
-- Total execution time: 0.76 hours
+- Total plans completed: 13
+- Average duration: 3.7 min
+- Total execution time: 0.80 hours
 
 **By Phase:**
 
@@ -29,11 +29,11 @@ Progress: [████████░░░░] 80.0% (12/15 plans complete)
 |-------------------|-------|-------|----------|
 | 01-frontend-mvp   | 4/4   | 12min | 3.0min   |
 | 02-firebase-backend | 6/6 | 30min | 5.0min   |
-| 03-ai-integration | 2/5   | 9min  | 4.5min   |
+| 03-ai-integration | 3/5   | 12min | 4.0min   |
 
 **Recent Trend:**
-- Last plan: 6 minutes (03-02)
-- Trend: Consistent efficiency (4min → 2min → 3min → 3min → 6min)
+- Last plan: 3 minutes (03-03)
+- Trend: Strong efficiency (2min → 3min → 3min → 6min → 3min)
 
 *Updated after each plan completion*
 
@@ -128,6 +128,13 @@ Recent decisions affecting current work:
 - @ path alias configuration added to vite.config.ts and tsconfig.app.json
 - Prose-sm sizing for chat-friendly markdown rendering
 
+**Phase 03-03 decisions:**
+- fetch API with ReadableStream over EventSource for SSE (more control over parsing and error handling)
+- Message history from Firestore for AI context (not just latest user message)
+- Optimistic UI pattern: show streaming message, save to Firestore after completion
+- Disabled input during streaming to prevent concurrent requests (Plan 04 adds cancel button)
+- Conditional markdown rendering: MarkdownMessage for assistant role, plain text for user
+
 ### Pending Todos
 
 None yet.
@@ -137,6 +144,7 @@ None yet.
 **Phase 3 (AI Integration):**
 - ✓ RESOLVED: Streaming architecture validated (03-01) - Firebase Functions v2 supports SSE via onRequest. Firebase Hosting proxies function requests, so SSE works correctly.
 - ✓ RESOLVED: Markdown rendering components implemented (03-02) - XSS-safe markdown with syntax highlighting ready for AI responses.
+- ✓ RESOLVED: Frontend streaming integration complete (03-03) - useStreamingChat hook with fetch API, real-time UI updates, markdown rendering for assistant messages.
 
 **Phase 2 (Firebase Backend):**
 - Security-critical: Must implement authentication-based Firestore security rules from start, not deploy with test mode rules (January 2026 breach precedent).
@@ -144,7 +152,7 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-06T06:34:10Z
-Stopped at: Completed 03-02-PLAN.md (Markdown Rendering Components)
+Last session: 2026-02-06T06:42:22Z
+Stopped at: Completed 03-03-PLAN.md (Frontend Streaming Integration)
 Resume file: None
-Next action: Continue Phase 3 - Next plan: 03-03 (Frontend Integration)
+Next action: Continue Phase 3 - Next plan: 03-04 (Error Handling and UX)
