@@ -106,15 +106,39 @@ export const chatCompletion = onRequest(
       }
 
       response.end();
-    } catch (error) {
+    } catch (error: any) {
       console.error('OpenAI API error:', error);
-      const errorMessage = error instanceof Error ? error.message : String(error);
+
+      // Categorize error and set appropriate status code and message
+      let statusCode = 500;
+      let errorMessage = '알 수 없는 오류가 발생했습니다';
+      let errorCode = 'internal';
+
+      if (error.status === 401) {
+        statusCode = 401;
+        errorMessage = 'OpenAI API 키가 유효하지 않습니다';
+        errorCode = 'unauthenticated';
+      } else if (error.status === 429) {
+        statusCode = 429;
+        errorMessage = 'API 사용량 한도 초과. 잠시 후 다시 시도하세요';
+        errorCode = 'resource-exhausted';
+      } else if (error.status && error.status >= 500) {
+        statusCode = 500;
+        errorMessage = 'OpenAI 서비스 오류. 잠시 후 다시 시도하세요';
+        errorCode = 'internal';
+      } else if (error.code === 'ECONNREFUSED' || error.code === 'ENOTFOUND') {
+        statusCode = 503;
+        errorMessage = '네트워크 연결을 확인하세요';
+        errorCode = 'unavailable';
+      } else if (error.message) {
+        errorMessage = error.message;
+      }
 
       // If headers not sent yet, send error response
       if (!response.headersSent) {
-        response.status(500).json({
-          error: 'Failed to generate chat completion',
-          details: errorMessage
+        response.status(statusCode).json({
+          error: errorMessage,
+          code: errorCode
         });
       } else {
         // If streaming already started, send error as SSE event

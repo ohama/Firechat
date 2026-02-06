@@ -6,6 +6,7 @@ import { ChatInput } from './ChatInput';
 import { ThemeToggle } from '../ui/ThemeToggle';
 import { ConversationList } from './ConversationList';
 import { ExportDialog } from './ExportDialog';
+import { ErrorMessage } from './ErrorMessage';
 import { logout } from '../../lib/auth';
 import { useAuth } from '../../hooks/useAuth';
 import { useConversations } from '../../hooks/useConversations';
@@ -18,6 +19,7 @@ export function ChatContainer() {
   const { user } = useAuth();
   const [currentConversationId, setCurrentConversationId] = useState<string | undefined>(undefined);
   const [showExportDialog, setShowExportDialog] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const exportButtonRef = useRef<HTMLButtonElement>(null);
 
   // Real-time data from Firestore
@@ -58,6 +60,9 @@ export function ChatContainer() {
   const handleSendMessage = async (text: string) => {
     if (!user?.uid || streaming) return;
 
+    // Clear any previous errors
+    setError(null);
+
     try {
       let conversationId = currentConversationId;
 
@@ -92,8 +97,29 @@ export function ChatContainer() {
       if (result && result.content) {
         await addMessage(conversationId, result.content, 'assistant');
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error('메시지 전송 실패:', error);
+
+      // Map error codes to user-friendly Korean messages
+      const errorMessages: Record<string, string> = {
+        'unauthenticated': '인증에 실패했습니다. 다시 로그인해주세요.',
+        'resource-exhausted': 'API 사용량 한도를 초과했습니다. 잠시 후 다시 시도하세요.',
+        'unavailable': '서버에 연결할 수 없습니다. 네트워크를 확인하세요.',
+        'internal': '서버 오류가 발생했습니다. 잠시 후 다시 시도하세요.',
+      };
+
+      const errorMessage = error?.message || '메시지 전송에 실패했습니다. 다시 시도하세요.';
+
+      // Check if error message contains known error codes
+      let displayMessage = errorMessage;
+      for (const [code, message] of Object.entries(errorMessages)) {
+        if (errorMessage.includes(code)) {
+          displayMessage = message;
+          break;
+        }
+      }
+
+      setError(displayMessage);
     }
   };
 
@@ -167,6 +193,14 @@ export function ChatContainer() {
             <ThemeToggle />
           </div>
         </div>
+
+        {/* Error Message */}
+        {error && (
+          <ErrorMessage
+            message={error}
+            onDismiss={() => setError(null)}
+          />
+        )}
 
         {/* Empty States and Messages */}
         {!currentConversationId && conversations.length === 0 && !conversationsLoading ? (
