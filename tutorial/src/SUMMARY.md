@@ -8,3 +8,11 @@
 - [1.2 React 컴포넌트 만들기](./chapter_01/02_components.md)
 - [1.3 Tailwind CSS 스타일링](./chapter_01/03_styling.md)
 - [1.4 다크 모드 구현하기](./chapter_01/04_dark_mode.md)
+
+# Chapter 2: Firebase 백엔드
+
+- [챕터 2: Firebase 백엔드](./chapter-2/README.md)
+  - [Firebase 프로젝트 설정](./chapter-2/firebase-setup.md)
+  - [사용자 인증 구현](./chapter-2/authentication.md)
+  - [Firestore 데이터베이스](./chapter-2/firestore.md)
+  - [보안 규칙](./chapter-2/security-rules.md)
