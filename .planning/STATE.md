@@ -10,28 +10,28 @@ See: .planning/PROJECT.md (updated 2026-02-06)
 ## Current Position
 
 Phase: 1 of 4 (Frontend MVP)
-Plan: 2 of 4 in phase
+Plan: 3 of 4 in phase
 Status: In progress
-Last activity: 2026-02-06 — Completed 01-02-PLAN.md (Chat UI Components)
+Last activity: 2026-02-06 — Completed 01-03-PLAN.md (Dark Mode & Mobile Polish)
 
-Progress: [████░░░░░░] 50% (2/4 plans in phase)
+Progress: [███████░░░] 75% (3/4 plans in phase)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 2
-- Average duration: 2.5 min
-- Total execution time: 0.08 hours
+- Total plans completed: 3
+- Average duration: 2.3 min
+- Total execution time: 0.12 hours
 
 **By Phase:**
 
 | Phase             | Plans | Total | Avg/Plan |
 |-------------------|-------|-------|----------|
-| 01-frontend-mvp   | 2/4   | 5min  | 2.5min   |
+| 01-frontend-mvp   | 3/4   | 7min  | 2.3min   |
 
 **Recent Trend:**
-- Last plan: 2 minutes (01-02)
-- Trend: Accelerating (3min → 2min)
+- Last plan: 2 minutes (01-03)
+- Trend: Consistently fast (3min → 2min → 2min)
 
 *Updated after each plan completion*
 
@@ -59,6 +59,12 @@ Recent decisions affecting current work:
 - Keyboard handling: Enter sends, Shift+Enter newlines via preventDefault
 - Simulated AI response with 500ms setTimeout for MVP testing
 
+**Phase 01-03 decisions:**
+- next-themes with system preference detection (defaultTheme='system', enableSystem)
+- Hydration-safe mounting pattern with useEffect for SSR/CSR consistency
+- Mobile-first responsive design: 85% bubble width mobile, 70% desktop
+- env(safe-area-inset-bottom) for notched phone support
+
 ### Pending Todos
 
 None yet.
@@ -74,6 +80,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-06T03:19:38Z (plan 01-02 execution)
-Stopped at: Completed 01-02-PLAN.md, SUMMARY created
+Last session: 2026-02-06T03:24:30Z (plan 01-03 execution)
+Stopped at: Completed 01-03-PLAN.md, SUMMARY created
 Resume file: None
