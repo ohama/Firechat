@@ -12,7 +12,7 @@ See: .planning/PROJECT.md (updated 2026-02-06)
 Phase: 4 of 4 (Production Deployment)
 Plan: 2 of 5 in phase
 Status: In progress
-Last activity: 2026-02-06 — Completed 04-02-PLAN.md
+Last activity: 2026-02-06 — Completed 04-01-PLAN.md and 04-02-PLAN.md
 
 Progress: [████████████████░░░] 85% (17/20 plans complete)
 
@@ -147,6 +147,11 @@ Recent decisions affecting current work:
 - Security-first approach emphasizing API key safety and Cloud Functions benefits
 - Code examples extracted directly from actual implementation (Plans 03-01 through 03-04)
 
+**Phase 04-01 decisions:**
+- Three vendor chunks: react-vendor, firebase-vendor, markdown-vendor for optimal caching
+- theme-color meta tags with media queries for light/dark mode support
+- Preconnect to Firebase and Google APIs for faster initial load
+
 ### Pending Todos
 
 None yet.
@@ -166,7 +171,7 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-06T09:24:00Z
-Stopped at: Completed 04-02-PLAN.md (Firebase Hosting configuration)
+Last session: 2026-02-06T07:34:53Z
+Stopped at: Completed 04-01-PLAN.md (Vite Production Build)
 Resume file: None
-Next action: Execute 04-03-PLAN.md (Frontend Production Build)
+Next action: Execute 04-03-PLAN.md (next plan in phase)
