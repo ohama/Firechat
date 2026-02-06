@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-02-06)
 ## Current Position
 
 Phase: 3 of 4 (AI Integration)
-Plan: 4 of 5 in phase
-Status: In progress
-Last activity: 2026-02-06 — Completed 03-04-PLAN.md
+Plan: 5 of 5 in phase
+Status: Phase complete
+Last activity: 2026-02-06 — Completed 03-05-PLAN.md
 
-Progress: [█████████░░░] 93.3% (14/15 plans complete)
+Progress: [███████████░] 100.0% (15/15 plans complete)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 14
-- Average duration: 3.6 min
-- Total execution time: 0.83 hours
+- Total plans completed: 15
+- Average duration: 3.8 min
+- Total execution time: 0.93 hours
 
 **By Phase:**
 
@@ -29,11 +29,11 @@ Progress: [█████████░░░] 93.3% (14/15 plans complete)
 |-------------------|-------|-------|----------|
 | 01-frontend-mvp   | 4/4   | 12min | 3.0min   |
 | 02-firebase-backend | 6/6 | 30min | 5.0min   |
-| 03-ai-integration | 4/5   | 14min | 3.5min   |
+| 03-ai-integration | 5/5   | 19min | 3.8min   |
 
 **Recent Trend:**
-- Last plan: 2 minutes (03-04)
-- Trend: Excellent efficiency (3min → 3min → 6min → 3min → 2min)
+- Last plan: 5 minutes (03-05)
+- Trend: Consistent efficiency (3min → 3min → 6min → 3min → 2min → 5min)
 
 *Updated after each plan completion*
 
@@ -141,6 +141,12 @@ Recent decisions affecting current work:
 - Cancel button replaces send button during streaming (clear state change, same position)
 - Token usage displays only after completion (usage data in final chunk, avoid UI flicker)
 
+**Phase 03-05 decisions:**
+- Tutorial Chapter 3 documents actual implementation (onRequest/SSE pattern, NOT onCall/sendChunk)
+- Korean-only documentation matching Chapter 1 and 2 style for beginner developers
+- Security-first approach emphasizing API key safety and Cloud Functions benefits
+- Code examples extracted directly from actual implementation (Plans 03-01 through 03-04)
+
 ### Pending Todos
 
 None yet.
@@ -151,6 +157,8 @@ None yet.
 - ✓ RESOLVED: Streaming architecture validated (03-01) - Firebase Functions v2 supports SSE via onRequest. Firebase Hosting proxies function requests, so SSE works correctly.
 - ✓ RESOLVED: Markdown rendering components implemented (03-02) - XSS-safe markdown with syntax highlighting ready for AI responses.
 - ✓ RESOLVED: Frontend streaming integration complete (03-03) - useStreamingChat hook with fetch API, real-time UI updates, markdown rendering for assistant messages.
+- ✓ RESOLVED: Error handling and UX improvements complete (03-04) - Comprehensive error categorization, streaming cancellation, token usage tracking.
+- ✓ RESOLVED: Tutorial Chapter 3 documentation complete (03-05) - Firebase Functions, OpenAI API, SSE streaming, error handling documented.
 
 **Phase 2 (Firebase Backend):**
 - Security-critical: Must implement authentication-based Firestore security rules from start, not deploy with test mode rules (January 2026 breach precedent).
@@ -158,7 +166,7 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-06T06:47:09Z
-Stopped at: Completed 03-04-PLAN.md (Error Handling and UX)
+Last session: 2026-02-06T06:55:56Z
+Stopped at: Completed 03-05-PLAN.md (Tutorial Chapter 3)
 Resume file: None
-Next action: Continue Phase 3 - Next plan: 03-05 (Tutorial Chapter 3)
+Next action: Phase 3 complete - Ready for Phase 4 (Deployment & Polish)
