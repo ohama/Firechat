@@ -10,28 +10,28 @@ See: .planning/PROJECT.md (updated 2026-02-06)
 ## Current Position
 
 Phase: 1 of 4 (Frontend MVP)
-Plan: 1 of 4 in phase
+Plan: 2 of 4 in phase
 Status: In progress
-Last activity: 2026-02-06 — Completed 01-01-PLAN.md (Frontend Foundation)
+Last activity: 2026-02-06 — Completed 01-02-PLAN.md (Chat UI Components)
 
-Progress: [██░░░░░░░░] 25% (1/4 plans in phase)
+Progress: [████░░░░░░] 50% (2/4 plans in phase)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 1
-- Average duration: 3 min
-- Total execution time: 0.05 hours
+- Total plans completed: 2
+- Average duration: 2.5 min
+- Total execution time: 0.08 hours
 
 **By Phase:**
 
 | Phase             | Plans | Total | Avg/Plan |
 |-------------------|-------|-------|----------|
-| 01-frontend-mvp   | 1/4   | 3min  | 3min     |
+| 01-frontend-mvp   | 2/4   | 5min  | 2.5min   |
 
 **Recent Trend:**
-- Last plan: 3 minutes (01-01)
-- Trend: First plan completed
+- Last plan: 2 minutes (01-02)
+- Trend: Accelerating (3min → 2min)
 
 *Updated after each plan completion*
 
@@ -53,6 +53,12 @@ Recent decisions affecting current work:
 - Custom dark mode variant using @custom-variant
 - cn() helper pattern established for conditional class merging
 
+**Phase 01-02 decisions:**
+- Component composition: ChatContainer owns state, passes down props to MessageList and ChatInput
+- Auto-scroll implementation: useRef + useEffect watching messages array changes
+- Keyboard handling: Enter sends, Shift+Enter newlines via preventDefault
+- Simulated AI response with 500ms setTimeout for MVP testing
+
 ### Pending Todos
 
 None yet.
@@ -68,6 +74,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-06T03:15:05Z (plan 01-01 execution)
-Stopped at: Completed 01-01-PLAN.md, SUMMARY created
+Last session: 2026-02-06T03:19:38Z (plan 01-02 execution)
+Stopped at: Completed 01-02-PLAN.md, SUMMARY created
 Resume file: None
