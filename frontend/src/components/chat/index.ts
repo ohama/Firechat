@@ -4,3 +4,6 @@ export { MessageBubble } from './MessageBubble';
 export { MessageList } from './MessageList';
 export { ConversationList } from './ConversationList';
 export { ExportDialog } from './ExportDialog';
+export { MarkdownMessage } from './MarkdownMessage';
+export { CodeBlock } from './CodeBlock';
+export { TypingIndicator } from './TypingIndicator';
