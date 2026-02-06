@@ -16,10 +16,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Authentication
 
-- [ ] **AUTH-01**: Google OAuth로 로그인
-- [ ] **AUTH-02**: 이메일/비밀번호로 회원가입 및 로그인
-- [ ] **AUTH-03**: 로그아웃 버튼
-- [ ] **AUTH-04**: 세션 유지 (새로고침 후에도 로그인 상태 유지)
+- [x] **AUTH-01**: Google OAuth로 로그인 ✓
+- [x] **AUTH-02**: 이메일/비밀번호로 회원가입 및 로그인 ✓
+- [x] **AUTH-03**: 로그아웃 버튼 ✓
+- [x] **AUTH-04**: 세션 유지 (새로고침 후에도 로그인 상태 유지) ✓
 
 ### Chat UI
 
@@ -29,7 +29,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **UI-04**: 타이핑 인디케이터 (AI 응답 중 표시)
 - [x] **UI-05**: 모바일 반응형 레이아웃 ✓
 - [x] **UI-06**: 다크/라이트 모드 전환 ✓
-- [ ] **UI-07**: 키보드 단축키 (Cmd+N 새 채팅 등)
+- [x] **UI-07**: 키보드 단축키 (Cmd+N 새 채팅 등) ✓
 
 ### AI Integration
 
@@ -44,20 +44,20 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Message History
 
-- [ ] **MSG-01**: Firestore에 메시지 저장
-- [ ] **MSG-02**: 채팅방 목록 표시
-- [ ] **MSG-03**: 새 채팅방 생성
-- [ ] **MSG-04**: 새로고침 후 히스토리 유지
-- [ ] **MSG-05**: 메시지 타임스탬프 표시
-- [ ] **MSG-06**: 채팅방 삭제
-- [ ] **MSG-07**: 대화 내보내기 (JSON/Markdown)
+- [x] **MSG-01**: Firestore에 메시지 저장 ✓
+- [x] **MSG-02**: 채팅방 목록 표시 ✓
+- [x] **MSG-03**: 새 채팅방 생성 ✓
+- [x] **MSG-04**: 새로고침 후 히스토리 유지 ✓
+- [x] **MSG-05**: 메시지 타임스탬프 표시 ✓
+- [x] **MSG-06**: 채팅방 삭제 ✓
+- [x] **MSG-07**: 대화 내보내기 (JSON/Markdown) ✓
 
 ### Deployment
 
 - [ ] **DEP-01**: Firebase Hosting 배포
 - [ ] **DEP-02**: HTTPS URL로 접속 가능
 - [ ] **DEP-03**: 모바일 브라우저에서 동작 확인
-- [ ] **DEP-04**: Firestore Security Rules 설정
+- [x] **DEP-04**: Firestore Security Rules 설정 ✓
 
 ## v2 Requirements
 
@@ -98,17 +98,17 @@ Which phases cover which requirements. Updated during roadmap creation.
 | TUT-02 | All Phases | Phase 1 ✓ |
 | TUT-03 | All Phases | Phase 1 ✓ |
 | TUT-04 | All Phases | Phase 1 ✓ |
-| AUTH-01 | Phase 2 | Pending |
-| AUTH-02 | Phase 2 | Pending |
-| AUTH-03 | Phase 2 | Pending |
-| AUTH-04 | Phase 2 | Pending |
+| AUTH-01 | Phase 2 | Complete ✓ |
+| AUTH-02 | Phase 2 | Complete ✓ |
+| AUTH-03 | Phase 2 | Complete ✓ |
+| AUTH-04 | Phase 2 | Complete ✓ |
 | UI-01 | Phase 1 | Complete ✓ |
 | UI-02 | Phase 1 | Complete ✓ |
 | UI-03 | Phase 1 | Complete ✓ |
 | UI-04 | Phase 3 | Pending |
 | UI-05 | Phase 1 | Complete ✓ |
 | UI-06 | Phase 1 | Complete ✓ |
-| UI-07 | Phase 2 | Pending |
+| UI-07 | Phase 2 | Complete ✓ |
 | AI-01 | Phase 3 | Pending |
 | AI-02 | Phase 3 | Pending |
 | AI-03 | Phase 3 | Pending |
@@ -117,17 +117,17 @@ Which phases cover which requirements. Updated during roadmap creation.
 | AI-06 | Phase 3 | Pending |
 | AI-07 | Phase 3 | Pending |
 | AI-08 | Phase 3 | Pending |
-| MSG-01 | Phase 2 | Pending |
-| MSG-02 | Phase 2 | Pending |
-| MSG-03 | Phase 2 | Pending |
-| MSG-04 | Phase 2 | Pending |
-| MSG-05 | Phase 2 | Pending |
-| MSG-06 | Phase 2 | Pending |
-| MSG-07 | Phase 2 | Pending |
+| MSG-01 | Phase 2 | Complete ✓ |
+| MSG-02 | Phase 2 | Complete ✓ |
+| MSG-03 | Phase 2 | Complete ✓ |
+| MSG-04 | Phase 2 | Complete ✓ |
+| MSG-05 | Phase 2 | Complete ✓ |
+| MSG-06 | Phase 2 | Complete ✓ |
+| MSG-07 | Phase 2 | Complete ✓ |
 | DEP-01 | Phase 4 | Pending |
 | DEP-02 | Phase 4 | Pending |
 | DEP-03 | Phase 4 | Pending |
-| DEP-04 | Phase 2 | Pending |
+| DEP-04 | Phase 2 | Complete ✓ |
 
 **Coverage:**
 - v1 requirements: 30 total
@@ -136,4 +136,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-02-06*
-*Last updated: 2026-02-06 after Phase 1 completion*
+*Last updated: 2026-02-06 after Phase 2 completion*

@@ -13,7 +13,7 @@ Firechat follows a learn-by-building progression: start with a functional React 
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Frontend MVP** - React chat UI with local state ✓
-- [ ] **Phase 2: Firebase Backend** - Authentication and database persistence
+- [x] **Phase 2: Firebase Backend** - Authentication and database persistence ✓
 - [ ] **Phase 3: AI Integration** - OpenAI API through Cloud Functions
 - [ ] **Phase 4: Production Deployment** - Firebase Hosting and production readiness
 
@@ -55,12 +55,12 @@ Plans:
 **Plans**: 6 plans in 5 waves
 
 Plans:
-- [ ] 02-01-PLAN.md — Firebase SDK setup, Firestore types, security rules
-- [ ] 02-02-PLAN.md — Authentication (email/password, Google OAuth, logout)
-- [ ] 02-03-PLAN.md — Firestore CRUD operations and real-time hooks
-- [ ] 02-04-PLAN.md — Chat UI integration with Firestore (conversations, messages)
-- [ ] 02-05-PLAN.md — Keyboard shortcuts and export functionality
-- [ ] 02-06-PLAN.md — Tutorial Chapter 2
+- [x] 02-01-PLAN.md — Firebase SDK setup, Firestore types, security rules ✓
+- [x] 02-02-PLAN.md — Authentication (email/password, Google OAuth, logout) ✓
+- [x] 02-03-PLAN.md — Firestore CRUD operations and real-time hooks ✓
+- [x] 02-04-PLAN.md — Chat UI integration with Firestore (conversations, messages) ✓
+- [x] 02-05-PLAN.md — Keyboard shortcuts and export functionality ✓
+- [x] 02-06-PLAN.md — Tutorial Chapter 2 ✓
 
 ### Phase 3: AI Integration
 **Goal**: Learners understand serverless functions and secure API integration
@@ -105,12 +105,12 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Frontend MVP | 4/4 | Complete | 2026-02-06 |
-| 2. Firebase Backend | 0/6 | Planned | - |
+| 2. Firebase Backend | 6/6 | Complete | 2026-02-06 |
 | 3. AI Integration | 0/? | Not started | - |
 | 4. Production Deployment | 0/? | Not started | - |
 
 ---
 *Roadmap created: 2026-02-06*
 *Phase 1 completed: 2026-02-06*
-*Phase 2 planned: 2026-02-06*
-*Next: /gsd:execute-phase 2*
+*Phase 2 completed: 2026-02-06*
+*Next: /gsd:discuss-phase 3*
