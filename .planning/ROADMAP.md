@@ -96,10 +96,14 @@ Plans:
   3. Application performs well on mobile network conditions
   4. Production security rules are tested and enforced
   5. Tutorial chapter 4 exists explaining Firebase Hosting configuration, build optimization, and production checklist
-**Plans**: TBD
+**Plans**: 5 plans in 4 waves
 
 Plans:
-- [ ] 04-01: [To be planned]
+- [ ] 04-01-PLAN.md — Vite production build optimization (code splitting, mobile meta tags)
+- [ ] 04-02-PLAN.md — Firebase Hosting configuration (SPA rewrites, cache headers)
+- [ ] 04-03-PLAN.md — Production secrets management and deployment scripts
+- [ ] 04-04-PLAN.md — Production deployment and verification (mobile, security, performance)
+- [ ] 04-05-PLAN.md — Tutorial Chapter 4 (deployment guide)
 
 ## Progress
 
@@ -111,11 +115,12 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | 1. Frontend MVP | 4/4 | Complete | 2026-02-06 |
 | 2. Firebase Backend | 6/6 | Complete | 2026-02-06 |
 | 3. AI Integration | 5/5 | Complete | 2026-02-06 |
-| 4. Production Deployment | 0/? | Not started | - |
+| 4. Production Deployment | 0/5 | Planned | - |
 
 ---
 *Roadmap created: 2026-02-06*
 *Phase 1 completed: 2026-02-06*
 *Phase 2 completed: 2026-02-06*
 *Phase 3 completed: 2026-02-06*
-*Next: /gsd:plan-phase 4*
+*Phase 4 planned: 2026-02-06*
+*Next: /gsd:execute-phase 4*
