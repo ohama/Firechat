@@ -10,29 +10,29 @@ See: .planning/PROJECT.md (updated 2026-02-06)
 ## Current Position
 
 Phase: 2 of 4 (Firebase Backend)
-Plan: 3 of 6 in phase
+Plan: 4 of 6 in phase
 Status: In progress
-Last activity: 2026-02-06 — Completed 02-03-PLAN.md
+Last activity: 2026-02-06 — Completed 02-04-PLAN.md
 
-Progress: [███████░░░] 70% (7/10 plans complete)
+Progress: [████████░░] 80% (8/10 plans complete)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 7
-- Average duration: 4.3 min
-- Total execution time: 0.52 hours
+- Total plans completed: 8
+- Average duration: 4.1 min
+- Total execution time: 0.55 hours
 
 **By Phase:**
 
 | Phase             | Plans | Total | Avg/Plan |
 |-------------------|-------|-------|----------|
 | 01-frontend-mvp   | 4/4   | 12min | 3.0min   |
-| 02-firebase-backend | 3/6 | 21min | 7.0min   |
+| 02-firebase-backend | 4/6 | 25min | 6.3min   |
 
 **Recent Trend:**
-- Last plan: 2 minutes (02-03)
-- Trend: Firestore integration very fast (15min → 4min → 2min)
+- Last plan: 4 minutes (02-04)
+- Trend: UI integration consistent (15min → 4min → 2min → 4min)
 
 *Updated after each plan completion*
 
@@ -92,6 +92,13 @@ Recent decisions affecting current work:
 - deleteConversation deletes subcollection first, then parent document
 - serverTimestamp() enforced for all Firestore write operations (security rule compliance)
 
+**Phase 02-04 decisions:**
+- Sidebar always visible on desktop (w-64) for conversation navigation
+- First message creates conversation automatically (no pre-creation step)
+- Delete button appears on hover using group-hover pattern to reduce visual clutter
+- Relative timestamps in sidebar (방금 전, X분 전) vs absolute in messages (오전/오후 HH:MM)
+- Empty states differentiate between 'no conversations' vs 'no selection' to guide user action
+
 ### Pending Todos
 
 None yet.
@@ -107,7 +114,7 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-06T05:39:43Z
-Stopped at: Completed 02-03-PLAN.md (Firestore Integration)
+Last session: 2026-02-06T05:42:45Z
+Stopped at: Completed 02-04-PLAN.md (Chat UI Integration)
 Resume file: None
-Next action: Continue to 02-04-PLAN.md (Chat UI Integration)
+Next action: Continue to 02-05-PLAN.md (if exists) or phase planning
