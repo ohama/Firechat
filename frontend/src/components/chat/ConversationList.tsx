@@ -38,6 +38,11 @@ export function ConversationList({
   onDelete,
   loading
 }: ConversationListProps) {
+  // Detect OS for keyboard shortcut hint
+  const isMac = typeof navigator !== 'undefined' &&
+    (navigator.platform.toLowerCase().includes('mac') || navigator.userAgent.toLowerCase().includes('mac'));
+  const shortcutKey = isMac ? '⌘N' : 'Ctrl+N';
+
   return (
     <div className="w-64 bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-800 flex flex-col">
       {/* New Chat Button */}
@@ -45,9 +50,11 @@ export function ConversationList({
         <button
           onClick={onNew}
           className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg transition-colors"
+          title={`새 채팅 (${shortcutKey})`}
         >
           <Plus size={20} />
           <span>새 채팅</span>
+          <span className="text-xs opacity-75">({shortcutKey})</span>
         </button>
       </div>
 

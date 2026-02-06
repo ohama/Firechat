@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { LogOut } from 'lucide-react';
+import { useHotkeys } from 'react-hotkeys-hook';
 import { MessageList } from './MessageList';
 import { ChatInput } from './ChatInput';
 import { ThemeToggle } from '../ui/ThemeToggle';
@@ -17,6 +18,12 @@ export function ChatContainer() {
   // Real-time data from Firestore
   const { conversations, loading: conversationsLoading } = useConversations(user?.uid);
   const { messages, loading: messagesLoading } = useMessages(currentConversationId);
+
+  // Keyboard shortcuts
+  useHotkeys('mod+n', (e) => {
+    e.preventDefault(); // Prevent browser new window
+    handleNewChat();
+  });
 
   const handleLogout = async () => {
     try {
