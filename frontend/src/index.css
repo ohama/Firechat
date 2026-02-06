@@ -14,3 +14,27 @@
     --color-foreground: 255 255 255;
   }
 }
+
+/* Mobile-specific CSS */
+@layer base {
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  #root {
+    height: 100%;
+  }
+
+  /* Prevent overscroll bounce on mobile */
+  body {
+    overscroll-behavior-y: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Smooth scrolling for message list */
+  * {
+    scroll-behavior: smooth;
+  }
+}

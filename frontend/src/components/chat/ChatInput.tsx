@@ -28,7 +28,7 @@ export function ChatInput({ onSend, disabled = false }: ChatInputProps) {
   };
 
   return (
-    <div className="border-t border-gray-200 dark:border-gray-700 p-4">
+    <div className="border-t border-gray-200 dark:border-gray-700 p-3 sm:p-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:pb-4">
       <div className="flex gap-2">
         <textarea
           value={input}
@@ -39,9 +39,9 @@ export function ChatInput({ onSend, disabled = false }: ChatInputProps) {
           className={cn(
             'flex-1 resize-none rounded-lg border border-gray-300 dark:border-gray-600',
             'bg-white dark:bg-gray-800 text-gray-900 dark:text-white',
-            'px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500',
+            'px-3 py-2 sm:px-4 sm:py-2 focus:outline-none focus:ring-2 focus:ring-blue-500',
             'disabled:opacity-50 disabled:cursor-not-allowed',
-            'max-h-32'
+            'max-h-32 text-base'
           )}
           rows={1}
         />
@@ -49,7 +49,7 @@ export function ChatInput({ onSend, disabled = false }: ChatInputProps) {
           onClick={handleSend}
           disabled={disabled || !input.trim()}
           className={cn(
-            'px-4 py-2 rounded-lg bg-blue-500 text-white',
+            'px-3 py-2 sm:px-4 sm:py-2 rounded-lg bg-blue-500 text-white',
             'hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500',
             'disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-blue-500',
             'transition-colors'
