@@ -77,10 +77,14 @@ Plans:
   8. Token usage displays after each AI response
   9. OpenAI API key is never exposed to frontend (all calls through Firebase Functions)
   10. Tutorial chapter 3 exists explaining Cloud Functions setup, OpenAI SDK integration, streaming architecture, and error handling
-**Plans**: TBD
+**Plans**: 5 plans in 4 waves
 
 Plans:
-- [ ] 03-01: [To be planned]
+- [ ] 03-01-PLAN.md — Firebase Functions setup + OpenAI streaming callable
+- [ ] 03-02-PLAN.md — Markdown rendering components (MarkdownMessage, CodeBlock, TypingIndicator)
+- [ ] 03-03-PLAN.md — Streaming hook + ChatContainer integration
+- [ ] 03-04-PLAN.md — Error handling, cancellation, token display
+- [ ] 03-05-PLAN.md — Tutorial Chapter 3
 
 ### Phase 4: Production Deployment
 **Goal**: Learners can deploy a production-ready chat application
@@ -106,11 +110,12 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 |-------|----------------|--------|-----------|
 | 1. Frontend MVP | 4/4 | Complete | 2026-02-06 |
 | 2. Firebase Backend | 6/6 | Complete | 2026-02-06 |
-| 3. AI Integration | 0/? | Not started | - |
+| 3. AI Integration | 0/5 | Ready | - |
 | 4. Production Deployment | 0/? | Not started | - |
 
 ---
 *Roadmap created: 2026-02-06*
 *Phase 1 completed: 2026-02-06*
 *Phase 2 completed: 2026-02-06*
-*Next: /gsd:discuss-phase 3*
+*Phase 3 planned: 2026-02-06*
+*Next: /gsd:execute-phase 3*
