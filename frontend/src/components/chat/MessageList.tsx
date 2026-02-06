@@ -1,18 +1,27 @@
 import { useEffect, useRef } from 'react';
-import type { Message } from '../../types/chat';
+import type { FirestoreMessage } from '../../types/firestore';
 import { MessageBubble } from './MessageBubble';
 
 interface MessageListProps {
-  messages: Message[];
+  messages: FirestoreMessage[];
+  loading?: boolean;
 }
 
-export function MessageList({ messages }: MessageListProps) {
+export function MessageList({ messages, loading = false }: MessageListProps) {
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   // Auto-scroll to bottom when new messages arrive
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
+
+  if (loading) {
+    return (
+      <div className="flex-1 flex items-center justify-center text-gray-500 dark:text-gray-400">
+        <p className="text-center">메시지 로딩 중...</p>
+      </div>
+    );
+  }
 
   if (messages.length === 0) {
     return (

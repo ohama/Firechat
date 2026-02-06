@@ -1,12 +1,23 @@
-import type { Message } from '../../types/chat';
+import type { FirestoreMessage } from '../../types/firestore';
 import { cn } from '../../lib/utils';
 
 interface MessageBubbleProps {
-  message: Message;
+  message: FirestoreMessage;
+}
+
+function formatTimestamp(timestamp: FirestoreMessage['timestamp']): string {
+  if (!timestamp) return '';
+
+  const date = timestamp.toDate();
+  return date.toLocaleTimeString('ko-KR', {
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true
+  });
 }
 
 export function MessageBubble({ message }: MessageBubbleProps) {
-  const isUser = message.sender === 'user';
+  const isUser = message.role === 'user';
 
   return (
     <div
@@ -24,6 +35,16 @@ export function MessageBubble({ message }: MessageBubbleProps) {
         )}
       >
         <p className="text-sm sm:text-base whitespace-pre-wrap">{message.text}</p>
+        <p
+          className={cn(
+            'text-xs mt-1',
+            isUser
+              ? 'text-blue-100'
+              : 'text-gray-500 dark:text-gray-400'
+          )}
+        >
+          {formatTimestamp(message.timestamp)}
+        </p>
       </div>
     </div>
   );
