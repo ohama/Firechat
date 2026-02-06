@@ -1,10 +1,11 @@
-import { useState } from 'react';
-import { LogOut } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+import { LogOut, Download } from 'lucide-react';
 import { useHotkeys } from 'react-hotkeys-hook';
 import { MessageList } from './MessageList';
 import { ChatInput } from './ChatInput';
 import { ThemeToggle } from '../ui/ThemeToggle';
 import { ConversationList } from './ConversationList';
+import { ExportDialog } from './ExportDialog';
 import { logout } from '../../lib/auth';
 import { useAuth } from '../../hooks/useAuth';
 import { useConversations } from '../../hooks/useConversations';
@@ -14,6 +15,8 @@ import { createConversation, addMessage, deleteConversation } from '../../lib/fi
 export function ChatContainer() {
   const { user } = useAuth();
   const [currentConversationId, setCurrentConversationId] = useState<string | undefined>(undefined);
+  const [showExportDialog, setShowExportDialog] = useState(false);
+  const exportButtonRef = useRef<HTMLButtonElement>(null);
 
   // Real-time data from Firestore
   const { conversations, loading: conversationsLoading } = useConversations(user?.uid);
@@ -24,6 +27,20 @@ export function ChatContainer() {
     e.preventDefault(); // Prevent browser new window
     handleNewChat();
   });
+
+  // Close export dialog when clicking outside
+  useEffect(() => {
+    if (!showExportDialog) return;
+
+    const handleClickOutside = (e: MouseEvent) => {
+      if (exportButtonRef.current && !exportButtonRef.current.contains(e.target as Node)) {
+        setShowExportDialog(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [showExportDialog]);
 
   const handleLogout = async () => {
     try {
@@ -91,6 +108,26 @@ export function ChatContainer() {
             Firechat
           </h1>
           <div className="flex items-center gap-2">
+            {/* Export Button - Only show when conversation is selected */}
+            {currentConversationId && conversations.find(c => c.id === currentConversationId) && (
+              <div className="relative">
+                <button
+                  ref={exportButtonRef}
+                  onClick={() => setShowExportDialog(!showExportDialog)}
+                  className="p-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
+                  aria-label="내보내기"
+                >
+                  <Download className="w-5 h-5" />
+                </button>
+                {showExportDialog && (
+                  <ExportDialog
+                    conversation={conversations.find(c => c.id === currentConversationId)!}
+                    messages={messages}
+                    onClose={() => setShowExportDialog(false)}
+                  />
+                )}
+              </div>
+            )}
             <button
               onClick={handleLogout}
               className="p-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
