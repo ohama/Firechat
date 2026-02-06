@@ -2,15 +2,16 @@
 title = "Firechat 튜토리얼"
 authors = ["Firechat Team"]
 language = "ko"
-multilingual = false
+description = "React + Firebase + OpenAI로 만드는 AI 챗봇 튜토리얼"
 src = "src"
 
 [build]
-build-dir = "book"
+build-dir = "../docs"
+create-missing = false
 
 [output.html]
-git-repository-url = "https://github.com/yourusername/firechat"
-edit-url-template = "https://github.com/yourusername/firechat/edit/main/tutorial/{path}"
+git-repository-url = "https://github.com/ohama/Firechat"
+edit-url-template = "https://github.com/ohama/Firechat/edit/main/tutorial/{path}"
 default-theme = "dark"
 preferred-dark-theme = "navy"
 
