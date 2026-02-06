@@ -1,8 +1,10 @@
 import type { FirestoreMessage } from '../../types/firestore';
 import { cn } from '../../lib/utils';
+import { MarkdownMessage } from './MarkdownMessage';
 
 interface MessageBubbleProps {
   message: FirestoreMessage;
+  isStreaming?: boolean;
 }
 
 function formatTimestamp(timestamp: FirestoreMessage['timestamp']): string {
@@ -16,8 +18,9 @@ function formatTimestamp(timestamp: FirestoreMessage['timestamp']): string {
   });
 }
 
-export function MessageBubble({ message }: MessageBubbleProps) {
+export function MessageBubble({ message, isStreaming = false }: MessageBubbleProps) {
   const isUser = message.role === 'user';
+  const isAssistant = message.role === 'assistant';
 
   return (
     <div
@@ -31,20 +34,30 @@ export function MessageBubble({ message }: MessageBubbleProps) {
           'max-w-[85%] sm:max-w-[70%] rounded-lg px-3 py-2 sm:px-4 sm:py-2.5 break-words',
           isUser
             ? 'bg-blue-500 text-white'
-            : 'bg-gray-200 text-gray-900 dark:bg-gray-700 dark:text-white'
+            : 'bg-gray-200 text-gray-900 dark:bg-gray-700 dark:text-white',
+          isStreaming && 'animate-pulse'
         )}
       >
-        <p className="text-sm sm:text-base whitespace-pre-wrap">{message.text}</p>
-        <p
-          className={cn(
-            'text-xs mt-1',
-            isUser
-              ? 'text-blue-100'
-              : 'text-gray-500 dark:text-gray-400'
-          )}
-        >
-          {formatTimestamp(message.timestamp)}
-        </p>
+        {/* Render markdown for assistant messages */}
+        {isAssistant ? (
+          <MarkdownMessage content={message.text} />
+        ) : (
+          <p className="text-sm sm:text-base whitespace-pre-wrap">{message.text}</p>
+        )}
+
+        {/* Show timestamp (not shown for streaming messages without timestamp) */}
+        {message.timestamp && (
+          <p
+            className={cn(
+              'text-xs mt-1',
+              isUser
+                ? 'text-blue-100'
+                : 'text-gray-500 dark:text-gray-400'
+            )}
+          >
+            {formatTimestamp(message.timestamp)}
+          </p>
+        )}
       </div>
     </div>
   );

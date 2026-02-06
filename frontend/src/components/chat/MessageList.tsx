@@ -1,19 +1,33 @@
 import { useEffect, useRef } from 'react';
 import type { FirestoreMessage } from '../../types/firestore';
 import { MessageBubble } from './MessageBubble';
+import { TypingIndicator } from './TypingIndicator';
+
+interface StreamingMessage {
+  id: string;
+  content: string;
+  done: boolean;
+}
 
 interface MessageListProps {
   messages: FirestoreMessage[];
   loading?: boolean;
+  streaming?: boolean;
+  streamingMessage?: StreamingMessage | null;
 }
 
-export function MessageList({ messages, loading = false }: MessageListProps) {
+export function MessageList({
+  messages,
+  loading = false,
+  streaming = false,
+  streamingMessage = null
+}: MessageListProps) {
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  // Auto-scroll to bottom when new messages arrive
+  // Auto-scroll to bottom when new messages arrive or streaming updates
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages]);
+  }, [messages, streamingMessage?.content]);
 
   if (loading) {
     return (
@@ -38,6 +52,26 @@ export function MessageList({ messages, loading = false }: MessageListProps) {
       {messages.map((message) => (
         <MessageBubble key={message.id} message={message} />
       ))}
+
+      {/* Show typing indicator when streaming starts (no content yet) */}
+      {streaming && !streamingMessage?.content && (
+        <TypingIndicator />
+      )}
+
+      {/* Show streaming message as it's being generated */}
+      {streamingMessage && streamingMessage.content && (
+        <MessageBubble
+          key={streamingMessage.id}
+          message={{
+            id: streamingMessage.id,
+            text: streamingMessage.content,
+            role: 'assistant',
+            timestamp: null as any, // Streaming message doesn't have timestamp yet
+          }}
+          isStreaming={!streamingMessage.done}
+        />
+      )}
+
       <div ref={messagesEndRef} />
     </div>
   );

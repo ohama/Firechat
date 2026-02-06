@@ -10,7 +10,9 @@ import { logout } from '../../lib/auth';
 import { useAuth } from '../../hooks/useAuth';
 import { useConversations } from '../../hooks/useConversations';
 import { useMessages } from '../../hooks/useMessages';
+import { useStreamingChat } from '../../hooks/useStreamingChat';
 import { createConversation, addMessage, deleteConversation } from '../../lib/firestore';
+import type { ChatMessage } from '../../types/ai';
 
 export function ChatContainer() {
   const { user } = useAuth();
@@ -21,6 +23,9 @@ export function ChatContainer() {
   // Real-time data from Firestore
   const { conversations, loading: conversationsLoading } = useConversations(user?.uid);
   const { messages, loading: messagesLoading } = useMessages(currentConversationId);
+
+  // Streaming chat hook
+  const { sendToAI, streaming, currentMessage } = useStreamingChat();
 
   // Keyboard shortcuts
   useHotkeys('mod+n', (e) => {
@@ -51,18 +56,42 @@ export function ChatContainer() {
   };
 
   const handleSendMessage = async (text: string) => {
-    if (!user?.uid) return;
+    if (!user?.uid || streaming) return;
 
     try {
-      if (!currentConversationId) {
+      let conversationId = currentConversationId;
+
+      // Step 1: Save user message to Firestore
+      if (!conversationId) {
         // Create new conversation with first message
-        const newConversationId = await createConversation(user.uid, text);
-        setCurrentConversationId(newConversationId);
+        conversationId = await createConversation(user.uid, text);
+        setCurrentConversationId(conversationId);
       } else {
         // Add message to existing conversation
-        await addMessage(currentConversationId, text, 'user');
+        await addMessage(conversationId, text, 'user');
       }
-      // Note: Phase 3 will add AI response here
+
+      // Step 2: Build message history for AI
+      const chatMessages: ChatMessage[] = [
+        // Include previous messages for context
+        ...messages.map(msg => ({
+          role: msg.role,
+          content: msg.text,
+        })),
+        // Add the new user message
+        {
+          role: 'user' as const,
+          content: text,
+        },
+      ];
+
+      // Step 3: Send to AI and get streaming response
+      const result = await sendToAI(chatMessages, conversationId);
+
+      // Step 4: Save AI response to Firestore when streaming completes
+      if (result && result.content) {
+        await addMessage(conversationId, result.content, 'assistant');
+      }
     } catch (error) {
       console.error('메시지 전송 실패:', error);
     }
@@ -152,11 +181,16 @@ export function ChatContainer() {
             <p className="text-lg">대화를 선택하거나 새 채팅을 시작하세요</p>
           </div>
         ) : (
-          <MessageList messages={messages} loading={messagesLoading} />
+          <MessageList
+            messages={messages}
+            loading={messagesLoading}
+            streaming={streaming}
+            streamingMessage={currentMessage}
+          />
         )}
 
         {/* Input */}
-        <ChatInput onSend={handleSendMessage} />
+        <ChatInput onSend={handleSendMessage} disabled={streaming} />
       </div>
     </div>
   );
