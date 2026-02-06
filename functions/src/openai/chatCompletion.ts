@@ -1,5 +1,5 @@
 import { onRequest } from 'firebase-functions/v2/https';
-import { defineInt } from 'firebase-functions/params';
+import { defineInt, defineSecret } from 'firebase-functions/params';
 import * as admin from 'firebase-admin';
 import OpenAI from 'openai';
 import type { ChatRequest, ChatChunk } from './types.js';
@@ -9,20 +9,23 @@ if (!admin.apps.length) {
   admin.initializeApp();
 }
 
+// Define secret for OpenAI API key
+const openaiApiKey = defineSecret('OPENAI_API_KEY');
+
 // Runtime parameters
 const timeoutSeconds = defineInt('CHAT_TIMEOUT_SECONDS', { default: 300 });
-
-// Initialize OpenAI client
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
 
 export const chatCompletion = onRequest(
   {
     timeoutSeconds,
     cors: true,
+    secrets: [openaiApiKey], // Bind secret to function
   },
   async (request, response) => {
+    // Initialize OpenAI with secret value (inside handler)
+    const openai = new OpenAI({
+      apiKey: openaiApiKey.value(),
+    });
     // Only accept POST requests
     if (request.method !== 'POST') {
       response.status(405).json({ error: 'Method not allowed' });
