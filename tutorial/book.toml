@@ -1,0 +1,22 @@
+[book]
+title = "Firechat 튜토리얼"
+authors = ["Firechat Team"]
+language = "ko"
+multilingual = false
+src = "src"
+
+[build]
+build-dir = "book"
+
+[output.html]
+git-repository-url = "https://github.com/yourusername/firechat"
+edit-url-template = "https://github.com/yourusername/firechat/edit/main/tutorial/{path}"
+default-theme = "dark"
+preferred-dark-theme = "navy"
+
+[output.html.playground]
+editable = true
+copyable = true
+
+[output.html.search]
+enable = true
