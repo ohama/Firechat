@@ -10,29 +10,29 @@ See: .planning/PROJECT.md (updated 2026-02-06)
 ## Current Position
 
 Phase: 2 of 4 (Firebase Backend)
-Plan: 4 of 6 in phase
+Plan: 5 of 6 in phase
 Status: In progress
-Last activity: 2026-02-06 — Completed 02-04-PLAN.md
+Last activity: 2026-02-06 — Completed 02-05-PLAN.md
 
-Progress: [████████░░] 80% (8/10 plans complete)
+Progress: [█████████░] 90% (9/10 plans complete)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 8
-- Average duration: 4.1 min
-- Total execution time: 0.55 hours
+- Total plans completed: 9
+- Average duration: 3.8 min
+- Total execution time: 0.57 hours
 
 **By Phase:**
 
 | Phase             | Plans | Total | Avg/Plan |
 |-------------------|-------|-------|----------|
 | 01-frontend-mvp   | 4/4   | 12min | 3.0min   |
-| 02-firebase-backend | 4/6 | 25min | 6.3min   |
+| 02-firebase-backend | 5/6 | 27min | 5.4min   |
 
 **Recent Trend:**
-- Last plan: 4 minutes (02-04)
-- Trend: UI integration consistent (15min → 4min → 2min → 4min)
+- Last plan: 2 minutes (02-05)
+- Trend: Efficiency improving (15min → 4min → 2min → 4min → 2min)
 
 *Updated after each plan completion*
 
@@ -99,6 +99,13 @@ Recent decisions affecting current work:
 - Relative timestamps in sidebar (방금 전, X분 전) vs absolute in messages (오전/오후 HH:MM)
 - Empty states differentiate between 'no conversations' vs 'no selection' to guide user action
 
+**Phase 02-05 decisions:**
+- react-hotkeys-hook for cross-platform keyboard shortcuts (mod key = Cmd on Mac, Ctrl on Windows/Linux)
+- Native Blob API for file downloads (no external libraries needed)
+- Filename sanitization removing special characters and limiting to 50 characters
+- Click-outside handler with useRef and useEffect for dropdown behavior
+- Export button only visible when conversation is selected
+
 ### Pending Todos
 
 None yet.
@@ -114,7 +121,7 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-06T05:42:45Z
-Stopped at: Completed 02-04-PLAN.md (Chat UI Integration)
+Last session: 2026-02-06T05:48:39Z
+Stopped at: Completed 02-05-PLAN.md (Keyboard Shortcuts & Export)
 Resume file: None
-Next action: Continue to 02-05-PLAN.md (if exists) or phase planning
+Next action: Continue to 02-06-PLAN.md (if exists) or phase planning
