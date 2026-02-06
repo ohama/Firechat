@@ -16,3 +16,11 @@
   - [사용자 인증 구현](./chapter-2/authentication.md)
   - [Firestore 데이터베이스](./chapter-2/firestore.md)
   - [보안 규칙](./chapter-2/security-rules.md)
+
+# Chapter 3: AI 연동
+
+- [챕터 3: AI 연동](./chapter-3/00_overview.md)
+  - [Functions 프로젝트 설정](./chapter-3/01_functions_setup.md)
+  - [OpenAI API 연동](./chapter-3/02_openai_integration.md)
+  - [실시간 스트리밍 구현](./chapter-3/03_streaming.md)
+  - [에러 핸들링 및 사용자 경험](./chapter-3/04_error_handling.md)
