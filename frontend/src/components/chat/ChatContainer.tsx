@@ -1,13 +1,22 @@
 import { useState } from 'react';
 import { LogOut } from 'lucide-react';
-import type { Message } from '../../types/chat';
 import { MessageList } from './MessageList';
 import { ChatInput } from './ChatInput';
 import { ThemeToggle } from '../ui/ThemeToggle';
+import { ConversationList } from './ConversationList';
 import { logout } from '../../lib/auth';
+import { useAuth } from '../../hooks/useAuth';
+import { useConversations } from '../../hooks/useConversations';
+import { useMessages } from '../../hooks/useMessages';
+import { createConversation, addMessage, deleteConversation } from '../../lib/firestore';
 
 export function ChatContainer() {
-  const [messages, setMessages] = useState<Message[]>([]);
+  const { user } = useAuth();
+  const [currentConversationId, setCurrentConversationId] = useState<string | undefined>(undefined);
+
+  // Real-time data from Firestore
+  const { conversations, loading: conversationsLoading } = useConversations(user?.uid);
+  const { messages, loading: messagesLoading } = useMessages(currentConversationId);
 
   const handleLogout = async () => {
     try {
@@ -17,53 +26,94 @@ export function ChatContainer() {
     }
   };
 
-  const handleSendMessage = (text: string) => {
-    // Add user message
-    const userMessage: Message = {
-      id: `msg-${Date.now()}`,
-      text,
-      sender: 'user',
-      timestamp: new Date().toISOString(),
-    };
+  const handleSendMessage = async (text: string) => {
+    if (!user?.uid) return;
 
-    setMessages((prev) => [...prev, userMessage]);
+    try {
+      if (!currentConversationId) {
+        // Create new conversation with first message
+        const newConversationId = await createConversation(user.uid, text);
+        setCurrentConversationId(newConversationId);
+      } else {
+        // Add message to existing conversation
+        await addMessage(currentConversationId, text, 'user');
+      }
+      // Note: Phase 3 will add AI response here
+    } catch (error) {
+      console.error('메시지 전송 실패:', error);
+    }
+  };
 
-    // Simulate AI response after a short delay
-    setTimeout(() => {
-      const aiMessage: Message = {
-        id: `msg-${Date.now()}-ai`,
-        text: '안녕하세요! 저는 AI 어시스턴트입니다. 현재는 시뮬레이션 응답입니다.',
-        sender: 'ai',
-        timestamp: new Date().toISOString(),
-      };
-      setMessages((prev) => [...prev, aiMessage]);
-    }, 500);
+  const handleNewChat = () => {
+    setCurrentConversationId(undefined);
+  };
+
+  const handleSelectConversation = (id: string) => {
+    setCurrentConversationId(id);
+  };
+
+  const handleDeleteConversation = async (id: string) => {
+    try {
+      await deleteConversation(id);
+      // Clear current conversation if it was deleted
+      if (id === currentConversationId) {
+        setCurrentConversationId(undefined);
+      }
+    } catch (error) {
+      console.error('대화 삭제 실패:', error);
+    }
   };
 
   return (
-    <div className="flex flex-col h-screen bg-white dark:bg-gray-900">
-      {/* Header */}
-      <div className="border-b border-gray-200 dark:border-gray-700 px-4 py-3 flex items-center justify-between">
-        <h1 className="text-xl font-semibold text-gray-900 dark:text-white">
-          Firechat
-        </h1>
-        <div className="flex items-center gap-2">
-          <button
-            onClick={handleLogout}
-            className="p-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
-            aria-label="로그아웃"
-          >
-            <LogOut className="w-5 h-5" />
-          </button>
-          <ThemeToggle />
+    <div className="flex h-screen bg-white dark:bg-gray-900">
+      {/* Sidebar - Conversation List */}
+      <ConversationList
+        conversations={conversations}
+        currentId={currentConversationId}
+        onSelect={handleSelectConversation}
+        onNew={handleNewChat}
+        onDelete={handleDeleteConversation}
+        loading={conversationsLoading}
+      />
+
+      {/* Main Chat Area */}
+      <div className="flex-1 flex flex-col">
+        {/* Header */}
+        <div className="border-b border-gray-200 dark:border-gray-700 px-4 py-3 flex items-center justify-between">
+          <h1 className="text-xl font-semibold text-gray-900 dark:text-white">
+            Firechat
+          </h1>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={handleLogout}
+              className="p-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
+              aria-label="로그아웃"
+            >
+              <LogOut className="w-5 h-5" />
+            </button>
+            <ThemeToggle />
+          </div>
         </div>
+
+        {/* Empty States and Messages */}
+        {!currentConversationId && conversations.length === 0 && !conversationsLoading ? (
+          <div className="flex-1 flex items-center justify-center text-gray-500 dark:text-gray-400">
+            <div className="text-center">
+              <p className="text-lg mb-2">새 채팅을 시작하세요</p>
+              <p className="text-sm">좌측 상단의 "새 채팅" 버튼을 클릭하거나 아래에 메시지를 입력하세요</p>
+            </div>
+          </div>
+        ) : !currentConversationId ? (
+          <div className="flex-1 flex items-center justify-center text-gray-500 dark:text-gray-400">
+            <p className="text-lg">대화를 선택하거나 새 채팅을 시작하세요</p>
+          </div>
+        ) : (
+          <MessageList messages={messages} loading={messagesLoading} />
+        )}
+
+        {/* Input */}
+        <ChatInput onSend={handleSendMessage} />
       </div>
-
-      {/* Message List */}
-      <MessageList messages={messages} />
-
-      {/* Input */}
-      <ChatInput onSend={handleSendMessage} />
     </div>
   );
 }
