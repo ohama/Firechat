@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+
+# Build
+dist/
+build/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.*
+*.local
+
+# Logs
+*.log
+logs/
+
+# Secrets
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Firebase
+.firebase/
+.firebaserc
+*-debug.log
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# Functions local env
+functions/.env*
