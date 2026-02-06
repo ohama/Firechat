@@ -14,7 +14,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Frontend MVP** - React chat UI with local state ✓
 - [x] **Phase 2: Firebase Backend** - Authentication and database persistence ✓
-- [ ] **Phase 3: AI Integration** - OpenAI API through Cloud Functions
+- [x] **Phase 3: AI Integration** - OpenAI API through Cloud Functions ✓
 - [ ] **Phase 4: Production Deployment** - Firebase Hosting and production readiness
 
 ## Phase Details
@@ -80,11 +80,11 @@ Plans:
 **Plans**: 5 plans in 4 waves
 
 Plans:
-- [ ] 03-01-PLAN.md — Firebase Functions setup + OpenAI streaming callable
-- [ ] 03-02-PLAN.md — Markdown rendering components (MarkdownMessage, CodeBlock, TypingIndicator)
-- [ ] 03-03-PLAN.md — Streaming hook + ChatContainer integration
-- [ ] 03-04-PLAN.md — Error handling, cancellation, token display
-- [ ] 03-05-PLAN.md — Tutorial Chapter 3
+- [x] 03-01-PLAN.md — Firebase Functions setup + OpenAI streaming callable ✓
+- [x] 03-02-PLAN.md — Markdown rendering components (MarkdownMessage, CodeBlock, TypingIndicator) ✓
+- [x] 03-03-PLAN.md — Streaming hook + ChatContainer integration ✓
+- [x] 03-04-PLAN.md — Error handling, cancellation, token display ✓
+- [x] 03-05-PLAN.md — Tutorial Chapter 3 ✓
 
 ### Phase 4: Production Deployment
 **Goal**: Learners can deploy a production-ready chat application
@@ -110,12 +110,12 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 |-------|----------------|--------|-----------|
 | 1. Frontend MVP | 4/4 | Complete | 2026-02-06 |
 | 2. Firebase Backend | 6/6 | Complete | 2026-02-06 |
-| 3. AI Integration | 0/5 | Ready | - |
+| 3. AI Integration | 5/5 | Complete | 2026-02-06 |
 | 4. Production Deployment | 0/? | Not started | - |
 
 ---
 *Roadmap created: 2026-02-06*
 *Phase 1 completed: 2026-02-06*
 *Phase 2 completed: 2026-02-06*
-*Phase 3 planned: 2026-02-06*
-*Next: /gsd:execute-phase 3*
+*Phase 3 completed: 2026-02-06*
+*Next: /gsd:plan-phase 4*

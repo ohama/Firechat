@@ -26,21 +26,21 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **UI-01**: 메시지 목록 표시 (스크롤 가능) ✓
 - [x] **UI-02**: 입력창 + 전송 버튼 ✓
 - [x] **UI-03**: Enter 전송, Shift+Enter 줄바꿈 ✓
-- [ ] **UI-04**: 타이핑 인디케이터 (AI 응답 중 표시)
+- [x] **UI-04**: 타이핑 인디케이터 (AI 응답 중 표시) ✓
 - [x] **UI-05**: 모바일 반응형 레이아웃 ✓
 - [x] **UI-06**: 다크/라이트 모드 전환 ✓
 - [x] **UI-07**: 키보드 단축키 (Cmd+N 새 채팅 등) ✓
 
 ### AI Integration
 
-- [ ] **AI-01**: OpenAI API 연동 (Firebase Functions 경유)
-- [ ] **AI-02**: 스트리밍 응답 (글자가 타이핑되듯 표시)
-- [ ] **AI-03**: 마크다운 렌더링 (볼드, 이탤릭, 리스트, 코드블록)
-- [ ] **AI-04**: 코드 문법 하이라이팅
-- [ ] **AI-05**: 코드 복사 버튼
-- [ ] **AI-06**: 에러 핸들링 (네트워크, API 오류 표시)
-- [ ] **AI-07**: 스트리밍 취소 (응답 중간에 멈추기)
-- [ ] **AI-08**: 토큰 사용량 표시
+- [x] **AI-01**: OpenAI API 연동 (Firebase Functions 경유) ✓
+- [x] **AI-02**: 스트리밍 응답 (글자가 타이핑되듯 표시) ✓
+- [x] **AI-03**: 마크다운 렌더링 (볼드, 이탤릭, 리스트, 코드블록) ✓
+- [x] **AI-04**: 코드 문법 하이라이팅 ✓
+- [x] **AI-05**: 코드 복사 버튼 ✓
+- [x] **AI-06**: 에러 핸들링 (네트워크, API 오류 표시) ✓
+- [x] **AI-07**: 스트리밍 취소 (응답 중간에 멈추기) ✓
+- [x] **AI-08**: 토큰 사용량 표시 ✓
 
 ### Message History
 
@@ -105,18 +105,18 @@ Which phases cover which requirements. Updated during roadmap creation.
 | UI-01 | Phase 1 | Complete ✓ |
 | UI-02 | Phase 1 | Complete ✓ |
 | UI-03 | Phase 1 | Complete ✓ |
-| UI-04 | Phase 3 | Pending |
+| UI-04 | Phase 3 | Complete ✓ |
 | UI-05 | Phase 1 | Complete ✓ |
 | UI-06 | Phase 1 | Complete ✓ |
 | UI-07 | Phase 2 | Complete ✓ |
-| AI-01 | Phase 3 | Pending |
-| AI-02 | Phase 3 | Pending |
-| AI-03 | Phase 3 | Pending |
-| AI-04 | Phase 3 | Pending |
-| AI-05 | Phase 3 | Pending |
-| AI-06 | Phase 3 | Pending |
-| AI-07 | Phase 3 | Pending |
-| AI-08 | Phase 3 | Pending |
+| AI-01 | Phase 3 | Complete ✓ |
+| AI-02 | Phase 3 | Complete ✓ |
+| AI-03 | Phase 3 | Complete ✓ |
+| AI-04 | Phase 3 | Complete ✓ |
+| AI-05 | Phase 3 | Complete ✓ |
+| AI-06 | Phase 3 | Complete ✓ |
+| AI-07 | Phase 3 | Complete ✓ |
+| AI-08 | Phase 3 | Complete ✓ |
 | MSG-01 | Phase 2 | Complete ✓ |
 | MSG-02 | Phase 2 | Complete ✓ |
 | MSG-03 | Phase 2 | Complete ✓ |
@@ -136,4 +136,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-02-06*
-*Last updated: 2026-02-06 after Phase 2 completion*
+*Last updated: 2026-02-06 after Phase 3 completion*
