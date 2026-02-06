@@ -10,29 +10,29 @@ See: .planning/PROJECT.md (updated 2026-02-06)
 ## Current Position
 
 Phase: 2 of 4 (Firebase Backend)
-Plan: 1 of 6 in phase
+Plan: 2 of 6 in phase
 Status: In progress
-Last activity: 2026-02-06 — Completed 02-01-PLAN.md
+Last activity: 2026-02-06 — Completed 02-02-PLAN.md
 
-Progress: [█████░░░░░] 50% (5/10 plans complete)
+Progress: [██████░░░░] 60% (6/10 plans complete)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 5
-- Average duration: 5.4 min
-- Total execution time: 0.45 hours
+- Total plans completed: 6
+- Average duration: 5.0 min
+- Total execution time: 0.50 hours
 
 **By Phase:**
 
 | Phase             | Plans | Total | Avg/Plan |
 |-------------------|-------|-------|----------|
 | 01-frontend-mvp   | 4/4   | 12min | 3.0min   |
-| 02-firebase-backend | 1/6 | 15min | 15.0min  |
+| 02-firebase-backend | 2/6 | 19min | 9.5min   |
 
 **Recent Trend:**
-- Last plan: 15 minutes (02-01)
-- Trend: Increased complexity for infrastructure setup (5min → 15min)
+- Last plan: 4 minutes (02-02)
+- Trend: Auth UI implementation faster than infrastructure setup (15min → 4min)
 
 *Updated after each plan completion*
 
@@ -79,6 +79,13 @@ Recent decisions affecting current work:
 - Deny-all default security rules with explicit auth-based permissions
 - Empty indexes.json to start - Firebase will auto-suggest composites as needed
 
+**Phase 02-02 decisions:**
+- useAuthState from react-firebase-hooks instead of manual onAuthStateChanged implementation
+- AuthProvider shows loading spinner while Firebase Auth initializes
+- Login/signup toggle managed with useState in AuthenticatedApp component
+- Logout button in ChatContainer header next to ThemeToggle
+- Session persistence is LOCAL by default (no explicit setPersistence call)
+
 ### Pending Todos
 
 None yet.
@@ -94,7 +101,7 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-06T05:16:29Z
-Stopped at: Completed 02-01-PLAN.md (Firebase SDK Setup)
+Last session: 2026-02-06T05:23:50Z
+Stopped at: Completed 02-02-PLAN.md (Authentication UI)
 Resume file: None
-Next action: Continue to 02-02-PLAN.md (Authentication UI)
+Next action: Continue to 02-03-PLAN.md (Firestore Integration)
