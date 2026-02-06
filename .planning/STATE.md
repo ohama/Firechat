@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-02-06)
 ## Current Position
 
 Phase: 3 of 4 (AI Integration)
-Plan: 3 of 5 in phase
+Plan: 4 of 5 in phase
 Status: In progress
-Last activity: 2026-02-06 — Completed 03-03-PLAN.md
+Last activity: 2026-02-06 — Completed 03-04-PLAN.md
 
-Progress: [█████████░░░] 86.7% (13/15 plans complete)
+Progress: [█████████░░░] 93.3% (14/15 plans complete)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 13
-- Average duration: 3.7 min
-- Total execution time: 0.80 hours
+- Total plans completed: 14
+- Average duration: 3.6 min
+- Total execution time: 0.83 hours
 
 **By Phase:**
 
@@ -29,11 +29,11 @@ Progress: [█████████░░░] 86.7% (13/15 plans complete)
 |-------------------|-------|-------|----------|
 | 01-frontend-mvp   | 4/4   | 12min | 3.0min   |
 | 02-firebase-backend | 6/6 | 30min | 5.0min   |
-| 03-ai-integration | 3/5   | 12min | 4.0min   |
+| 03-ai-integration | 4/5   | 14min | 3.5min   |
 
 **Recent Trend:**
-- Last plan: 3 minutes (03-03)
-- Trend: Strong efficiency (2min → 3min → 3min → 6min → 3min)
+- Last plan: 2 minutes (03-04)
+- Trend: Excellent efficiency (3min → 3min → 6min → 3min → 2min)
 
 *Updated after each plan completion*
 
@@ -135,6 +135,12 @@ Recent decisions affecting current work:
 - Disabled input during streaming to prevent concurrent requests (Plan 04 adds cancel button)
 - Conditional markdown rendering: MarkdownMessage for assistant role, plain text for user
 
+**Phase 03-04 decisions:**
+- Backend error categorization by status code (401/429/500+/network) for targeted user guidance
+- Error messages in Korean with error code mapping (beginner-friendly, actionable)
+- Cancel button replaces send button during streaming (clear state change, same position)
+- Token usage displays only after completion (usage data in final chunk, avoid UI flicker)
+
 ### Pending Todos
 
 None yet.
@@ -152,7 +158,7 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-06T06:42:22Z
-Stopped at: Completed 03-03-PLAN.md (Frontend Streaming Integration)
+Last session: 2026-02-06T06:47:09Z
+Stopped at: Completed 03-04-PLAN.md (Error Handling and UX)
 Resume file: None
-Next action: Continue Phase 3 - Next plan: 03-04 (Error Handling and UX)
+Next action: Continue Phase 3 - Next plan: 03-05 (Tutorial Chapter 3)
