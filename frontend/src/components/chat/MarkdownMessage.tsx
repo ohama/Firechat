@@ -8,14 +8,15 @@ interface MarkdownMessageProps {
 
 export function MarkdownMessage({ content }: MarkdownMessageProps) {
   return (
-    <Markdown
-      remarkPlugins={[remarkGfm]}
-      components={{
-        code: CodeBlock,
-      }}
-      className="prose prose-sm dark:prose-invert max-w-none"
-    >
-      {content}
-    </Markdown>
+    <div className="prose prose-sm dark:prose-invert max-w-none">
+      <Markdown
+        remarkPlugins={[remarkGfm]}
+        components={{
+          code: CodeBlock,
+        }}
+      >
+        {content}
+      </Markdown>
+    </div>
   );
 }
