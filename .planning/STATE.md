@@ -10,29 +10,29 @@ See: .planning/PROJECT.md (updated 2026-02-06)
 ## Current Position
 
 Phase: 2 of 4 (Firebase Backend)
-Plan: 2 of 6 in phase
+Plan: 3 of 6 in phase
 Status: In progress
-Last activity: 2026-02-06 — Completed 02-02-PLAN.md
+Last activity: 2026-02-06 — Completed 02-03-PLAN.md
 
-Progress: [██████░░░░] 60% (6/10 plans complete)
+Progress: [███████░░░] 70% (7/10 plans complete)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 6
-- Average duration: 5.0 min
-- Total execution time: 0.50 hours
+- Total plans completed: 7
+- Average duration: 4.3 min
+- Total execution time: 0.52 hours
 
 **By Phase:**
 
 | Phase             | Plans | Total | Avg/Plan |
 |-------------------|-------|-------|----------|
 | 01-frontend-mvp   | 4/4   | 12min | 3.0min   |
-| 02-firebase-backend | 2/6 | 19min | 9.5min   |
+| 02-firebase-backend | 3/6 | 21min | 7.0min   |
 
 **Recent Trend:**
-- Last plan: 4 minutes (02-02)
-- Trend: Auth UI implementation faster than infrastructure setup (15min → 4min)
+- Last plan: 2 minutes (02-03)
+- Trend: Firestore integration very fast (15min → 4min → 2min)
 
 *Updated after each plan completion*
 
@@ -86,6 +86,12 @@ Recent decisions affecting current work:
 - Logout button in ChatContainer header next to ThemeToggle
 - Session persistence is LOCAL by default (no explicit setPersistence call)
 
+**Phase 02-03 decisions:**
+- onSnapshot with error callbacks and cleanup function in useEffect return
+- Guard clauses reset state and return early for undefined userId/conversationId
+- deleteConversation deletes subcollection first, then parent document
+- serverTimestamp() enforced for all Firestore write operations (security rule compliance)
+
 ### Pending Todos
 
 None yet.
@@ -97,11 +103,11 @@ None yet.
 
 **Phase 2 (Firebase Backend):**
 - Security-critical: Must implement authentication-based Firestore security rules from start, not deploy with test mode rules (January 2026 breach precedent).
-- Performance-critical: Implement real-time listener cleanup in useEffect from first implementation to prevent memory leaks.
+- ✓ RESOLVED: Real-time listener cleanup implemented (02-03) - Both hooks return () => unsubscribe() in useEffect cleanup.
 
 ## Session Continuity
 
-Last session: 2026-02-06T05:23:50Z
-Stopped at: Completed 02-02-PLAN.md (Authentication UI)
+Last session: 2026-02-06T05:39:43Z
+Stopped at: Completed 02-03-PLAN.md (Firestore Integration)
 Resume file: None
-Next action: Continue to 02-03-PLAN.md (Firestore Integration)
+Next action: Continue to 02-04-PLAN.md (Chat UI Integration)
