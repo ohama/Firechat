@@ -7,19 +7,21 @@ import { ThemeToggle } from '../ui/ThemeToggle';
 import { ConversationList } from './ConversationList';
 import { ExportDialog } from './ExportDialog';
 import { ErrorMessage } from './ErrorMessage';
+import { TokenUsage } from './TokenUsage';
 import { logout } from '../../lib/auth';
 import { useAuth } from '../../hooks/useAuth';
 import { useConversations } from '../../hooks/useConversations';
 import { useMessages } from '../../hooks/useMessages';
 import { useStreamingChat } from '../../hooks/useStreamingChat';
 import { createConversation, addMessage, deleteConversation } from '../../lib/firestore';
-import type { ChatMessage } from '../../types/ai';
+import type { ChatMessage, ChatChunk } from '../../types/ai';
 
 export function ChatContainer() {
   const { user } = useAuth();
   const [currentConversationId, setCurrentConversationId] = useState<string | undefined>(undefined);
   const [showExportDialog, setShowExportDialog] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [lastUsage, setLastUsage] = useState<ChatChunk['usage'] | null>(null);
   const exportButtonRef = useRef<HTMLButtonElement>(null);
 
   // Real-time data from Firestore
@@ -27,7 +29,7 @@ export function ChatContainer() {
   const { messages, loading: messagesLoading } = useMessages(currentConversationId);
 
   // Streaming chat hook
-  const { sendToAI, streaming, currentMessage } = useStreamingChat();
+  const { sendToAI, cancelStream, streaming, currentMessage } = useStreamingChat();
 
   // Keyboard shortcuts
   useHotkeys('mod+n', (e) => {
@@ -91,7 +93,12 @@ export function ChatContainer() {
       ];
 
       // Step 3: Send to AI and get streaming response
-      const result = await sendToAI(chatMessages, conversationId);
+      const result = await sendToAI(chatMessages, conversationId, (chunk) => {
+        // Capture token usage from final chunk
+        if (chunk.usage) {
+          setLastUsage(chunk.usage);
+        }
+      });
 
       // Step 4: Save AI response to Firestore when streaming completes
       if (result && result.content) {
@@ -223,8 +230,18 @@ export function ChatContainer() {
           />
         )}
 
+        {/* Token Usage */}
+        {lastUsage && !streaming && (
+          <TokenUsage usage={lastUsage} />
+        )}
+
         {/* Input */}
-        <ChatInput onSend={handleSendMessage} disabled={streaming} />
+        <ChatInput
+          onSend={handleSendMessage}
+          disabled={streaming}
+          streaming={streaming}
+          onCancel={cancelStream}
+        />
       </div>
     </div>
   );

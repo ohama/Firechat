@@ -1,13 +1,15 @@
 import { useState, type KeyboardEvent } from 'react';
-import { Send } from 'lucide-react';
+import { Send, X } from 'lucide-react';
 import { cn } from '../../lib/utils';
 
 interface ChatInputProps {
   onSend: (message: string) => void;
   disabled?: boolean;
+  streaming?: boolean;
+  onCancel?: () => void;
 }
 
-export function ChatInput({ onSend, disabled = false }: ChatInputProps) {
+export function ChatInput({ onSend, disabled = false, streaming = false, onCancel }: ChatInputProps) {
   const [input, setInput] = useState('');
 
   const handleSend = () => {
@@ -34,8 +36,8 @@ export function ChatInput({ onSend, disabled = false }: ChatInputProps) {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
-          disabled={disabled}
-          placeholder="메시지를 입력하세요... (Enter: 전송, Shift+Enter: 줄바꿈)"
+          disabled={disabled || streaming}
+          placeholder={streaming ? "AI가 응답 중..." : "메시지를 입력하세요... (Enter: 전송, Shift+Enter: 줄바꿈)"}
           className={cn(
             'flex-1 resize-none rounded-lg border border-gray-300 dark:border-gray-600',
             'bg-white dark:bg-gray-800 text-gray-900 dark:text-white',
@@ -45,19 +47,34 @@ export function ChatInput({ onSend, disabled = false }: ChatInputProps) {
           )}
           rows={1}
         />
-        <button
-          onClick={handleSend}
-          disabled={disabled || !input.trim()}
-          className={cn(
-            'px-3 py-2 sm:px-4 sm:py-2 rounded-lg bg-blue-500 text-white',
-            'hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500',
-            'disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-blue-500',
-            'transition-colors'
-          )}
-          aria-label="메시지 전송"
-        >
-          <Send className="w-5 h-5" />
-        </button>
+        {streaming ? (
+          <button
+            type="button"
+            onClick={onCancel}
+            className={cn(
+              'px-3 py-2 sm:px-4 sm:py-2 rounded-lg bg-red-500 text-white',
+              'hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-500',
+              'transition-colors'
+            )}
+            aria-label="스트리밍 취소"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        ) : (
+          <button
+            onClick={handleSend}
+            disabled={disabled || !input.trim()}
+            className={cn(
+              'px-3 py-2 sm:px-4 sm:py-2 rounded-lg bg-blue-500 text-white',
+              'hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500',
+              'disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-blue-500',
+              'transition-colors'
+            )}
+            aria-label="메시지 전송"
+          >
+            <Send className="w-5 h-5" />
+          </button>
+        )}
       </div>
     </div>
   );
