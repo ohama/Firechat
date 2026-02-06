@@ -12,7 +12,7 @@ Firechat follows a learn-by-building progression: start with a functional React 
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Frontend MVP** - React chat UI with local state
+- [x] **Phase 1: Frontend MVP** - React chat UI with local state ✓
 - [ ] **Phase 2: Firebase Backend** - Authentication and database persistence
 - [ ] **Phase 3: AI Integration** - OpenAI API through Cloud Functions
 - [ ] **Phase 4: Production Deployment** - Firebase Hosting and production readiness
@@ -30,10 +30,13 @@ Decimal phases appear between their surrounding integers in numeric order.
   4. Interface adapts to mobile screen sizes without layout breaks
   5. User can toggle between dark and light mode
   6. Tutorial chapter 1 exists with project setup, component breakdown, and Tailwind styling explained
-**Plans**: TBD
+**Plans**: 4 plans in 3 waves
 
 Plans:
-- [ ] 01-01: [To be planned]
+- [x] 01-01-PLAN.md — Project setup (Vite + React + Tailwind + TypeScript) ✓
+- [x] 01-02-PLAN.md — Chat UI core components (MessageBubble, MessageList, ChatInput) ✓
+- [x] 01-03-PLAN.md — Dark mode toggle and mobile responsive polish ✓
+- [x] 01-04-PLAN.md — Tutorial Chapter 1 (mdBook setup and content) ✓
 
 ### Phase 2: Firebase Backend
 **Goal**: Learners understand Firebase authentication and real-time database operations
@@ -96,11 +99,12 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Frontend MVP | 0/? | Not started | - |
+| 1. Frontend MVP | 4/4 | Complete | 2026-02-06 |
 | 2. Firebase Backend | 0/? | Not started | - |
 | 3. AI Integration | 0/? | Not started | - |
 | 4. Production Deployment | 0/? | Not started | - |
 
 ---
 *Roadmap created: 2026-02-06*
-*Next: /gsd:plan-phase 1*
+*Phase 1 completed: 2026-02-06*
+*Next: /gsd:plan-phase 2*

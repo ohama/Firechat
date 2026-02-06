@@ -9,10 +9,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Tutorial
 
-- [ ] **TUT-01**: mdBook 구조로 단계별 챕터 구성
-- [ ] **TUT-02**: 한국어로 초보자 친화적 개념 설명
-- [ ] **TUT-03**: 아키텍처/데이터흐름/컴포넌트 다이어그램 포함
-- [ ] **TUT-04**: 각 Phase마다 학습 목표와 완료 체크리스트
+- [~] **TUT-01**: mdBook 구조로 단계별 챕터 구성 *(Phase 1 complete)*
+- [~] **TUT-02**: 한국어로 초보자 친화적 개념 설명 *(Phase 1 complete)*
+- [~] **TUT-03**: 아키텍처/데이터흐름/컴포넌트 다이어그램 포함 *(Phase 1 complete)*
+- [~] **TUT-04**: 각 Phase마다 학습 목표와 완료 체크리스트 *(Phase 1 complete)*
 
 ### Authentication
 
@@ -23,12 +23,12 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Chat UI
 
-- [ ] **UI-01**: 메시지 목록 표시 (스크롤 가능)
-- [ ] **UI-02**: 입력창 + 전송 버튼
-- [ ] **UI-03**: Enter 전송, Shift+Enter 줄바꿈
+- [x] **UI-01**: 메시지 목록 표시 (스크롤 가능) ✓
+- [x] **UI-02**: 입력창 + 전송 버튼 ✓
+- [x] **UI-03**: Enter 전송, Shift+Enter 줄바꿈 ✓
 - [ ] **UI-04**: 타이핑 인디케이터 (AI 응답 중 표시)
-- [ ] **UI-05**: 모바일 반응형 레이아웃
-- [ ] **UI-06**: 다크/라이트 모드 전환
+- [x] **UI-05**: 모바일 반응형 레이아웃 ✓
+- [x] **UI-06**: 다크/라이트 모드 전환 ✓
 - [ ] **UI-07**: 키보드 단축키 (Cmd+N 새 채팅 등)
 
 ### AI Integration
@@ -94,21 +94,21 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| TUT-01 | All Phases | Pending |
-| TUT-02 | All Phases | Pending |
-| TUT-03 | All Phases | Pending |
-| TUT-04 | All Phases | Pending |
+| TUT-01 | All Phases | Phase 1 ✓ |
+| TUT-02 | All Phases | Phase 1 ✓ |
+| TUT-03 | All Phases | Phase 1 ✓ |
+| TUT-04 | All Phases | Phase 1 ✓ |
 | AUTH-01 | Phase 2 | Pending |
 | AUTH-02 | Phase 2 | Pending |
 | AUTH-03 | Phase 2 | Pending |
 | AUTH-04 | Phase 2 | Pending |
-| UI-01 | Phase 1 | Pending |
-| UI-02 | Phase 1 | Pending |
-| UI-03 | Phase 1 | Pending |
+| UI-01 | Phase 1 | Complete ✓ |
+| UI-02 | Phase 1 | Complete ✓ |
+| UI-03 | Phase 1 | Complete ✓ |
 | UI-04 | Phase 3 | Pending |
-| UI-05 | Phase 1 | Pending |
-| UI-06 | Phase 1 | Pending |
-| UI-07 | Phase 1 | Pending |
+| UI-05 | Phase 1 | Complete ✓ |
+| UI-06 | Phase 1 | Complete ✓ |
+| UI-07 | Phase 2 | Pending |
 | AI-01 | Phase 3 | Pending |
 | AI-02 | Phase 3 | Pending |
 | AI-03 | Phase 3 | Pending |
@@ -136,4 +136,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-02-06*
-*Last updated: 2026-02-06 after roadmap creation*
+*Last updated: 2026-02-06 after Phase 1 completion*
