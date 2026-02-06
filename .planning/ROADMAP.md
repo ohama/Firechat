@@ -41,7 +41,7 @@ Plans:
 ### Phase 2: Firebase Backend
 **Goal**: Learners understand Firebase authentication and real-time database operations
 **Depends on**: Phase 1
-**Requirements**: AUTH-01, AUTH-02, AUTH-03, AUTH-04, MSG-01, MSG-02, MSG-03, MSG-04, MSG-05, MSG-06, MSG-07, DEP-04
+**Requirements**: AUTH-01, AUTH-02, AUTH-03, AUTH-04, MSG-01, MSG-02, MSG-03, MSG-04, MSG-05, MSG-06, MSG-07, DEP-04, UI-07
 **Success Criteria** (what must be TRUE):
   1. User can sign up with email/password and log in with Google OAuth
   2. User can log out from any page and session persists after browser refresh
@@ -52,10 +52,15 @@ Plans:
   7. User can export conversations in JSON or Markdown format
   8. Firestore security rules prevent unauthorized access (deny-all by default, auth-based reads/writes)
   9. Tutorial chapter 2 exists explaining Firebase setup, authentication flow, Firestore collections, and security rules
-**Plans**: TBD
+**Plans**: 6 plans in 5 waves
 
 Plans:
-- [ ] 02-01: [To be planned]
+- [ ] 02-01-PLAN.md — Firebase SDK setup, Firestore types, security rules
+- [ ] 02-02-PLAN.md — Authentication (email/password, Google OAuth, logout)
+- [ ] 02-03-PLAN.md — Firestore CRUD operations and real-time hooks
+- [ ] 02-04-PLAN.md — Chat UI integration with Firestore (conversations, messages)
+- [ ] 02-05-PLAN.md — Keyboard shortcuts and export functionality
+- [ ] 02-06-PLAN.md — Tutorial Chapter 2
 
 ### Phase 3: AI Integration
 **Goal**: Learners understand serverless functions and secure API integration
@@ -100,11 +105,12 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Frontend MVP | 4/4 | Complete | 2026-02-06 |
-| 2. Firebase Backend | 0/? | Not started | - |
+| 2. Firebase Backend | 0/6 | Planned | - |
 | 3. AI Integration | 0/? | Not started | - |
 | 4. Production Deployment | 0/? | Not started | - |
 
 ---
 *Roadmap created: 2026-02-06*
 *Phase 1 completed: 2026-02-06*
-*Next: /gsd:plan-phase 2*
+*Phase 2 planned: 2026-02-06*
+*Next: /gsd:execute-phase 2*
