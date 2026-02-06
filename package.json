@@ -1,0 +1,17 @@
+{
+  "name": "firechat",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "cd frontend && npm run build",
+    "build:functions": "cd functions && npm run build",
+    "deploy:rules": "firebase deploy --only firestore:rules",
+    "deploy:functions": "firebase deploy --only functions",
+    "deploy:hosting": "firebase deploy --only hosting",
+    "deploy:all": "npm run build && firebase deploy --only firestore:rules,functions,hosting",
+    "deploy": "npm run deploy:all"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
