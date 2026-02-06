@@ -1,11 +1,21 @@
 import { useState } from 'react';
+import { LogOut } from 'lucide-react';
 import type { Message } from '../../types/chat';
 import { MessageList } from './MessageList';
 import { ChatInput } from './ChatInput';
 import { ThemeToggle } from '../ui/ThemeToggle';
+import { logout } from '../../lib/auth';
 
 export function ChatContainer() {
   const [messages, setMessages] = useState<Message[]>([]);
+
+  const handleLogout = async () => {
+    try {
+      await logout();
+    } catch (error) {
+      console.error('로그아웃 실패:', error);
+    }
+  };
 
   const handleSendMessage = (text: string) => {
     // Add user message
@@ -37,7 +47,16 @@ export function ChatContainer() {
         <h1 className="text-xl font-semibold text-gray-900 dark:text-white">
           Firechat
         </h1>
-        <ThemeToggle />
+        <div className="flex items-center gap-2">
+          <button
+            onClick={handleLogout}
+            className="p-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
+            aria-label="로그아웃"
+          >
+            <LogOut className="w-5 h-5" />
+          </button>
+          <ThemeToggle />
+        </div>
       </div>
 
       {/* Message List */}
